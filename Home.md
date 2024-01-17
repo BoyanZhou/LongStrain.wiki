@@ -30,7 +30,7 @@ http://www.htslib.org/doc/
 ## 2.2 Installation
 
 1. Install the required software and packages mentioned above   
-2. Download all files of LongStrain and deposit them under a specified directory >Dir_Path 
+2. Download all files of LongStrain and deposit them under a specified directory `Dir_Path` 
 
 
 ## 2.3 Input
@@ -39,16 +39,18 @@ The input of LongStrain is longitudinal raw metagenomic data in fastq format (i.
 # 3. Processing steps
 ## 3.1 step1: fastq_preprocess
 Process the longitudinal samples of each subject in turn. Repeat this step until samples from all subjects are processed.  
-In the example below, for `subject1`, there are 2 longitudinal samples at
-
-`python longstrain.py -m fastq_preprocess -i Data/subject1 -o PATH/all_subject_results -l PATH/all_subjects.log -s subject1 -p subject_t1,subject_t2 -f subject_t1_R1.fastq.gz,subject_t1_R2.fastq.gz:subject_t2.fastq.gz --kraken_database PATH_to_kraken_database/NCBI_standard`
+In the example below, for `subject1`, there are 2 longitudinal samples at time points (i.e. `t1` and `t2`). The paired-end raw sequencing data are stored under the folder `{Data_path}/subject1`. The output folder of all subjects are `Result_all`.
 
 ``` 
 python {Dir_Path}/longstrain.py -m fastq_preprocess 
--i PATH/subject1 -o PATH/all_subject_results -l PATH/all_subjects.log -s subject1 -p subject_t1,subject_t2 
--f subject_t1_R1.fastq.gz,subject_t1_R2.fastq.gz:subject_t2.fastq.gz --kraken_database PATH_to_kraken_database/NCBI_standard
+-i {Data_path}/subject1 
+-o PATH/all_subject_results 
+-l PATH/all_subjects.log 
+-s subject1 
+-p subject_t1,subject_t2 
+-f subject_t1_R1.fastq.gz,subject_t1_R2.fastq.gz:subject_t2.fastq.gz 
+--kraken_database PATH_to_kraken_database/NCBI_standard
 ```
-
 
 > ```-m fastq_preprocess``` is the processing mode for step1;
 * ```-i PATH/subject1``` is the directory of all longitudinal fq files from subject1;
