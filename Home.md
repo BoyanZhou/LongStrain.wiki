@@ -63,5 +63,6 @@ python {Dir_Path}/longstrain.py
 * ```-f subject_t1_R1.fastq.gz,subject_t1_R2.fastq.gz:subject_t2_R1.fastq.gz,subject_t2_R2.fastq.gz```  are corresponding longitudinal samples, fastqs from different samples separated by ':', paired fastqs from one sample separated by ',';
 * ```--kraken_database {PATH_to_kraken_database}/NCBI_standard``` is the path to the directory of the standard database of Kraken2.
 
-**MORE INFORMATION ON NEXT PAGE**
+**MORE INFORMATION ON NEXT PAGE**  
+https://github.com/BoyanZhou/LongStrain/wiki/Introduction2
 
