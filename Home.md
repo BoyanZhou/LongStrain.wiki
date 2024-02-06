@@ -39,7 +39,7 @@ The input of LongStrain is longitudinal raw metagenomic data in fastq format (i.
 # 3. Processing steps
 ## 3.1 step1: fastq_preprocess
 Process the longitudinal samples of each subject in turn. Repeat this step until samples from all subjects are processed.  
-In the example below, for subject ID `*subject1*`, there are 2 longitudinal samples at time points (i.e. `*t1*` and `*t2*`). The paired-end raw sequencing data are stored under the folder `*{Data_path}/subject1*`. The output folder of all subjects is `*{Result_all}*`. The filenames of the raw sequencing data at two time points are `*subject_t1_R1.fastq.gz*, *subject_t1_R2.fastq.gz*` and `*subject_t2_R1.fastq.gz*, *subject_t2_R2.fastq.gz*`.  
+In the example below, for subject ID `subject1`, there are 2 longitudinal samples at time points (i.e. `t1` and `t2`). The paired-end raw sequencing data are stored under the folder `{Data_path}/subject1`. The output folder of all subjects is `{Result_all}`. The filenames of the raw sequencing data at two time points are `subject_t1_R1.fastq.gz, subject_t1_R2.fastq.gz` and `subject_t2_R1.fastq.gz, subject_t2_R2.fastq.gz`.  
 We assume that you have built the default database (NCBI) of Kraken2 under the folder `{PATH_to_kraken_database}/NCBI_standard`.
 
 ``` 
