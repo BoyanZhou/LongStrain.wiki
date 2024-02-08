@@ -35,6 +35,9 @@ python {Dir_Path}/species_filter.py -n 20
 Or get the species with >5% relative abundance in at least 50% of samples by replace the option `-n 20` with the option `-r 0.05 -p 0.5`: 
 
 
+***
+
+
 ## 3.3 Step3: build_species_reference
 In this step, you will need to build the reference genome for the representative genome of the species selected in **Step2** (or the target species you specified). These reference genomes will be used in the following steps of alignment by **Bowtie2** and processing by **SAMtools**.  
 You can give the species list by option `--target_species_list`, in which the species names are concatenated by **","** (the blank space in the species name should be replaced by **"_"**, see the example below). Assuming that you want to build the database under the directory `{PATH}/LongStrain_ref_database` for two species **_Akkermansia muciniphila_** and **_Bifidobacterium_longum_**.
@@ -57,43 +60,56 @@ If you want to use the recommended GTDB, you need to replace the `--kraken_datab
 ```
 
 
+***
+
 
 ## 3.4 step4: reads_assignment
-In this step, reads assigned to target species by Kraken2  under the directory of the previous output.
+In this step, reads are assigned to the target species by Kraken2 under the directory of the previous output `{Result_all}/all_subject_results`.  
+For each subject, a folder will be created, e.g. `{Result_all}/all_subject_results/subject1`. Suppose you have three subjects `subject1`,`subject2`,`subject3`.  
 
 ```
 python {Dir_Path}/longstrain.py 
 -m reads_assignment 
 -i PATH/all_subject_results 
---taxon_species_json Path_to/taxon_species_name.json 
---subject_list subject1,subject2,subject 
+--taxon_species_json {Dir_Path}/taxon_species_name.json 
+--subject_list subject1,subject2,subject3 
 --reference_built_path /Path_to_LongStrain_database 
 --target_species_list Akkermansia_muciniphila,Bifidobacterium_longum 
 -l PATH/all_subjects.log
 ```
 
--m reads_assignment is the processing mode for step4;
--i PATH/all_subject_results is the input and output directory of the step4;
---taxon_species_json Path_to/taxon_species_name.json is the absolute path of the database of taxon ID, this file is downloaded with the code and under the same directory with longstrain.py;
---subject_list subject1,subject2,subject3 is the name of all input subject, separated by ",";
---reference_built_path /Path_to_LongStrain_database is the absolute path of directory where the species's reference database is built in step3;
---target_species_list Bifidobacterium_longum,Akkermansia_muciniphila is the list of target species separated by ",", in which blank should be replaced by "_";
--l PATH/all_subjects.log is the absolute path of log file.
+* ```-m reads_assignment is the processing mode for step4;
+* ```-i PATH/all_subject_results is the input and output directory of the step4;
+* ```--taxon_species_json Path_to/taxon_species_name.json is the absolute path of the database of taxon ID, this file is downloaded with the code and under the same directory with longstrain.py;
+* ```--subject_list subject1,subject2,subject3 is the name of all input subject, separated by ",";
+* ```--reference_built_path /Path_to_LongStrain_database is the absolute path of directory where the species's reference database is built in step3;
+* ```--target_species_list Bifidobacterium_longum,Akkermansia_muciniphila is the list of target species separated by ",", in which blank should be replaced by "_";
+* ```-l PATH/all_subjects.log is the absolute path of log file.
 
 
-## 3.4 step5: longitudinal_analysis
+## 3.5 step5: longitudinal_analysis
 The output of LongStrain are strains' variants in VCF format and proportions of the primary and secondary strain at each time point.
-python longstrain.py -m longitudinal_analysis -i PATH/all_subject_results -o PATH/all_species_summary --taxon_species_json Path_to/taxon_species_name.json --reference_built_path /Path_to_LongStrain_database --subject_list subject1,subject2,subject3 --target_species_list Bifidobacterium_longum,Akkermansia_muciniphila -l PATH/all_subjects.log
+```
+python {Dir_Path}/longstrain.py 
+-m longitudinal_analysis 
+-i PATH/all_subject_results 
+-o PATH/all_species_summary 
+--taxon_species_json Path_to/taxon_species_name.json 
+--reference_built_path /Path_to_LongStrain_database 
+--subject_list subject1,subject2,subject 
+--target_species_list Akkermansia_muciniphila,Bifidobacterium_longum
+-l PATH/all_subjects.log
+```
 
--m reads_assignment is the processing mode for step4;
--i PATH/all_subject_results is the input of the step5, which is also the input and output of the step5;
--o PATH/all_species_summary is the output directory of summary result of target species;
---taxon_species_json Path_to/taxon_species_name.json is the absolute path of the database of taxon ID, this file is downloaded with the code and under the same directory with longstrain.py;
---reference_built_path /Path_to_LongStrain_database is the absolute path of directory where the species's reference database is built in step3;
---subject_list subject1,subject2,subject3 is the name of all input subject, separated by ",";
---target_species_list Bifidobacterium_longum,Akkermansia_muciniphila is the list of target species separated by ",", in which blank should be replaced by "_";
--l PATH/all_subjects.log is the absolute path of log file.
-Warnning: LongStrain works on longitudinal or concurrent samples, Does NOT work on a single sample.
+* ```-m reads_assignment is the processing mode for step4;
+* ```-i PATH/all_subject_results is the input of the step5, which is also the input and output of the step5;
+* ```-o PATH/all_species_summary is the output directory of summary result of target species;
+* ```--taxon_species_json Path_to/taxon_species_name.json is the absolute path of the database of taxon ID, this file is downloaded with the code and under the same directory with longstrain.py;
+* ```--reference_built_path /Path_to_LongStrain_database is the absolute path of directory where the species's reference database is built in step3;
+* ```--subject_list subject1,subject2,subject3 is the name of all input subject, separated by ",";
+* ```--target_species_list Bifidobacterium_longum,Akkermansia_muciniphila is the list of target species separated by ",", in which blank should be replaced by "_";
+* ```-l PATH/all_subjects.log is the absolute path of log file.
+
 
 Please contact [boyanzhou1992@gmail.com](mailto:boyanzhou1992@gmail.com) for any questions or bug reporting.
 
