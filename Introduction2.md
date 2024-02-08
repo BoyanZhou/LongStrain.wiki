@@ -101,14 +101,14 @@ python {Dir_Path}/longstrain.py
 -l PATH/all_subjects.log
 ```
 
-* ```-m reads_assignment is the processing mode for step4;
-* ```-i PATH/all_subject_results is the input of the step5, which is also the input and output of the step5;
-* ```-o PATH/all_species_summary is the output directory of summary result of target species;
-* ```--taxon_species_json Path_to/taxon_species_name.json is the absolute path of the database of taxon ID, this file is downloaded with the code and under the same directory with longstrain.py;
-* ```--reference_built_path /Path_to_LongStrain_database is the absolute path of directory where the species's reference database is built in step3;
-* ```--subject_list subject1,subject2,subject3 is the name of all input subject, separated by ",";
-* ```--target_species_list Bifidobacterium_longum,Akkermansia_muciniphila is the list of target species separated by ",", in which blank should be replaced by "_";
-* ```-l PATH/all_subjects.log is the absolute path of log file.
+* ```-m reads_assignment``` is the processing mode for step4;
+* ```-i PATH/all_subject_results``` is the input of the step5, which is also the input and output of the step5;
+* ```-o PATH/all_species_summary``` is the output directory of summary result of target species;
+* ```--taxon_species_json Path_to/taxon_species_name.json``` is the absolute path of the database of taxon ID, this file is downloaded with the code and under the same directory with longstrain.py;
+* ```--reference_built_path /Path_to_LongStrain_database``` is the absolute path of directory where the species's reference database is built in step3;
+* ```--subject_list subject1,subject2,subject3``` is the name of all input subject, separated by ",";
+* ```--target_species_list Akkermansia_muciniphila,Bifidobacterium_longum``` is the list of target species separated by ",", in which blank should be replaced by "_";
+* ```-l PATH/all_subjects.log``` is the absolute path of log file.
 
 
 Please contact [boyanzhou1992@gmail.com](mailto:boyanzhou1992@gmail.com) for any questions or bug reporting.
