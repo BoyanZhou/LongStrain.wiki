@@ -25,14 +25,13 @@ python {Dir_Path}/longstrain.py
 * ```--output_combined_file {Result_all}/combined_relative_abundance_file.txt``` is the absolute path of aggregated relative abundance of all species.
 
 ## 3.2b Step2b: filter target species
-In the step2b, you can get the list of species names according to the criteria specified by yourself. To implement this function, we release a dedicated script **species_filter.py** along with LongStrain. You can select the target species names by mean relative abundance. For example, users can get the top 20 species in mean relative abundance by specifying the option `-n 20`  
+In the step2b, you can get the list of species names according to the criteria specified by yourself. To implement this function, we release a dedicated script **species_filter.py** along with LongStrain. You can select the target species names by mean relative abundance. For example, users can get the top 20 species in mean relative abundance by specifying the option `-n 20`. For example, you can specify the absolute path of the input relative abundance file by `-i {Result_all}/combined_relative_abundance_file.txt` and specify the absolute path of the output file by `-o {Result_all}/selected_species_name_concatenated.txt`. In the output file, the species names are concatenated by "," like `Akkermansia_muciniphila,Bifidobacterium_longum,...`.  
 
 ```
-python {Dir_Path}/species_filter.py -n 20
-
+python {Dir_Path}/species_filter.py -i {Result_all}/combined_relative_abundance_file.txt -o {Result_all}/selected_species_name_concatenated.txt -n 20
 ```
-
-Or get the species with >5% relative abundance in at least 50% of samples by replace the option `-n 20` with the option `-r 0.05 -p 0.5`: 
+If you want to filter the species names by the threshold of mean relative abundance, e.g. 0.01, you can replace the option `-n 20` with the option `-m 0.01`.  
+If you want to get the species with >5% relative abundance in at least 50% of samples, you replace the option `-n 20` with the option `-r 0.05 -p 0.5`.
 
 
 ***
