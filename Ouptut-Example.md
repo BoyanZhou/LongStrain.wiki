@@ -1,1 +1,2 @@
-## 1. Strain Proportion 
+## 4.1 Strain Proportion
+The first main output of LongStrain is the proportions of primary strain, secondary strain, and possible noise strain across the longitudinal samples within a subject. You only need to focus on the primary strain and possible secondary strain (the results of noise strains are inaccurate). It's worth noting that the primary strain and the secondary strain are subject-specific. That is to say, the primary strains (or the secondary strains) are not necessarily the same in different subjects.  
