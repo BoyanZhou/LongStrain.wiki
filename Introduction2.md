@@ -111,6 +111,8 @@ python {Dir_Path}/longstrain.py
 * ```--target_species_list Akkermansia_muciniphila,Bifidobacterium_longum``` is the list of target species separated by ",", in which blank should be replaced by "_";  
 * ```-l {Result_all}/all_subjects.log``` is the absolute path of log file.  
 
+## Output examples on the next page
+https://github.com/BoyanZhou/LongStrain/wiki/Ouptut-Example
 
 Please contact [boyanzhou1992@gmail.com](mailto:boyanzhou1992@gmail.com) for any questions or bug reporting.
 
